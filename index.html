@@ -1,87 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <title>3D Website Demo</title>
-  <style>
-    body { margin: 0; overflow: hidden; }
-    canvas { display: block; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uspecz | UAE Premium Business Carousel</title>
+    <style>
+        :root {
+            --primary: #10b981; /* Emerald Green */
+            --dark: #0f172a;    /* Dark Slate Premium */
+            --red: #ef4444;     /* Red Stamp Color */
+        }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--dark); color: white; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        
+        .carousel { position: relative; width: 90%; max-width: 1100px; height: 550px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+        
+        .slides { display: flex; width: 500%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .slide { width: 20%; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 60px; box-sizing: border-box; background-size: cover; background-position: center; position: relative; }
+        
+        /* Premium Overlays: subtle dark gradient for text clarity */
+        .slide::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(90deg, rgba(15, 23, 42, 0.9) 30%, rgba(15, 23, 42, 0) 100%); z-index: 1; }
+        
+        .slide-content { z-index: 2; max-width: 600px; }
+
+        /* The Red Stamp (Pichla visual fix) */
+        .stamp-icon { color: var(--red); font-size: 1.5rem; font-weight: 900; text-transform: uppercase; border: 4px solid var(--red); padding: 5px 15px; transform: rotate(-10deg); display: inline-block; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+
+        h2 { font-size: 3.5rem; margin-bottom: 20px; color: white; line-height: 1.1; }
+        p { font-size: 1.4rem; color: #cbd5e1; margin-bottom: 30px; line-height: 1.6; }
+
+        /* Navigation Buttons */
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); color: white; font-size: 2rem; padding: 20px; cursor: pointer; z-index: 10; border-radius: 50%; transition: 0.3s; }
+        .nav-btn:hover { background: var(--primary); transform: translateY(-50%) scale(1.1); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+        .prev { left: 30px; }
+        .next { right: 30px; }
+
+        .cta-btn { margin-top: 10px; padding: 18px 50px; background: var(--primary); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.2rem; transition: 0.3s; border: none; cursor: pointer; display: inline-block; }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(16, 185, 129, 0.6); }
+    </style>
 </head>
 <body>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<div class="carousel">
+    <button class="nav-btn prev" onclick="moveSlide(-1)">Pichla</button>
+    <button class="nav-btn next" onclick="moveSlide(1)">Agla</button>
+
+    <div class="slides" id="slideContainer">
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1100&q=80');">
+            <div class="slide-content">
+                <div class="stamp-icon">100% Licensed</div>
+                <h2>60 Minutes Business Setup</h2>
+                <p>Uspecz ke saath UAE Govt. Approved setup. Aapka empire, minton mein!</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1100&q=80');">
+            <div class="slide-content">
+                <h2>100% Ownership & Zero Tax</h2>
+                <p>No hidden charges, pure control. Aapke UAE legal dreams, humara structure.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1100&q=80');">
+            <div class="slide-content">
+                <h2>Mainland & Freezone Experts</h2>
+                <p>Dubai setup complexity? Humare experts step-by-step guidance provide karenge.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1100&q=80');">
+            <div class="slide-content">
+                <h2>Golden Visa & Bank Account</h2>
+                <p>UAE Residency aur corporate banking support, end-to-end, hassle-free!</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1100&q=80');">
+            <div class="slide-content">
+                <h2>Claim 10% Discount Now ⚡</h2>
+                <p>Get quote today. Aapka CEO legacy start karne ke liye experts se baat karein.</p>
+                <button class="cta-btn">WhatsApp Us Now</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script>
-  // Scene
-  const scene = new THREE.Scene();
+    let currentSlide = 0;
+    const totalSlides = 5;
+    const slideContainer = document.getElementById('slideContainer');
 
-  // Camera
-  const camera = new THREE.PerspectiveCamera(
-    75,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000
-  );
+    function moveSlide(step) {
+        currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+        slideContainer.style.transform = `translateX(-${currentSlide * 20}%)`;
+    }
 
-  // Renderer
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  document.body.appendChild(renderer.domElement);
-
-  // Geometry (Cube)
-  const geometry = new THREE.BoxGeometry();
-
-  // Material
-  const material = new THREE.MeshStandardMaterial({
-    color: 0x00ffcc,
-    metalness: 0.7,
-    roughness: 0.2
-  });
-
-  const cube = new THREE.Mesh(geometry, material);
-  scene.add(cube);
-
-  // Light
-  const light = new THREE.PointLight(0xffffff, 1);
-  light.position.set(5, 5, 5);
-  scene.add(light);
-
-  // Camera position
-  camera.position.z = 5;
-
-  // Mouse interaction
-  let mouseX = 0;
-  let mouseY = 0;
-
-  document.addEventListener("mousemove", (event) => {
-    mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-    mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-  });
-
-  // Animation loop
-  function animate() {
-    requestAnimationFrame(animate);
-
-    cube.rotation.x += 0.01;
-    cube.rotation.y += 0.01;
-
-    // Mouse follow effect
-    cube.rotation.x += mouseY * 0.02;
-    cube.rotation.y += mouseX * 0.02;
-
-    renderer.render(scene, camera);
-  }
-
-  animate();
-
-  // Resize fix
-  window.addEventListener("resize", () => {
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-  });
-
+    // Optional: Mouse swipe behavior (premium touch)
+    let isDown = false; let startX; let scrollLeft;
+    slideContainer.addEventListener('mousedown', (e) => { isDown = true; startX = e.pageX - slideContainer.offsetLeft; scrollLeft = slideContainer.scrollLeft; });
+    slideContainer.addEventListener('mouseleave', () => { isDown = false; });
+    slideContainer.addEventListener('mouseup', () => { isDown = false; });
 </script>
 
 </body>
